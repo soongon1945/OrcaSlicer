@@ -98,12 +98,8 @@
 		"0"
 	],
 
-    "nozzle_type": "brass",
     "purge_in_prime_tower": "0",
 
-    "retraction_length": [
-        "1"
-    ],
     "single_extruder_multi_material": "0",
 	"change_filament_gcode": "",
 	"machine_pause_gcode": "; pause print\nM2000",
@@ -124,11 +120,6 @@
     ],
     "gcode_flavor": "klipper",
     "machine_unload_filament_time": "29",
-
-    "min_layer_height": [
-        "0.1"
-    ],
-
 
     "before_layer_change_gcode": "TIMELAPSE_TAKE_FRAME\n;[layer_z]\nG92 E0 \n; before layer [layer_num] change\n{if layer_z <= initial_layer_print_height + layer_height * 2}\nM140 S{max(bed_temperature_initial_layer_single, bed_temperature_initial_layer_single)}\n{else}\nM140 S{max(bed_temperature[0], bed_temperature[1])}\n{endif}\n{if layer_z == initial_layer_print_height + layer_height * 1 }\n{if(is_extruder_used[0] == true)}M104 T0 S{nozzle_temperature[0]} ; raise extruder one temp{endif}\n{if(is_extruder_used[1] == true)}M104 T1 S{nozzle_temperature[1]} ; raise extruder two temp{endif}\n\n{endif}\n{if (filament_type[0] ==\"PLA\" or filament_type[0] ==\"PETG\")}\n{if layer_z >= initial_layer_print_height + layer_height * 2}\nM106 P2 S150\n{elsif layer_z >= initial_layer_print_height + layer_height * 1}\nM106 P2 S100\n{else}\nM106 P2 S0\n{endif}\n{endif}\nG92 E0\n\n",
     "fan_speedup_overhangs": "0",
@@ -211,10 +202,6 @@
     ],
     "machine_start_gcode": "\n;Bounding Box: {digits(first_layer_print_min[0],0,2)} {if(first_layer_print_max[0]>300)}{300}{else}{digits(first_layer_print_max[0],0,2)}{endif} {digits(first_layer_print_min[1],0,2)} {if(first_layer_print_max[1]>300)}{300}{else}{digits(first_layer_print_max[1],0,2)}{endif}\n\n{if(is_extruder_used[0] == true)}M104 T0 S{nozzle_temperature_initial_layer[0]} ; raise extruder one temp{endif}\n{if(is_extruder_used[1] == true)}M104 T1 S{nozzle_temperature_initial_layer[1]} ; raise extruder two temp{endif}\nM190 S{max(bed_temperature_initial_layer_single, bed_temperature_initial_layer_single)} ; wait for bed temp\nG28\nG21\nG90\nM82\nM107\nM106 P2 S0\n{if(is_extruder_used[1] == true)}\n\nT1\n\nG90\nM83\nG1 X595 Y5 Z0.8 F18000;Move to start position\nM109 T1 S{nozzle_temperature_initial_layer[1]} ; wait for extruder two temp\nPRINT_START EXTRUDER=[nozzle_temperature_initial_layer] BED=[bed_temperature_initial_layer_single]\nG1 Z0.2\nG0 E2 F300\nG0 Y294.5 E15 F{outer_wall_volumetric_speed/(0.3*0.5)     * 60}\nG0 X589 E0.700 F{outer_wall_volumetric_speed/(0.3*0.5)/ 4 * 60}\nG0 Y295\nG0 E0.2\nG0 X595.5 E0.700\nG0 Y5 E15 F{outer_wall_volumetric_speed/(0.3*0.5)     * 60}\nG1 X610 F18000;\nM400\n\nM104 T1 S{nozzle_temperature_initial_layer[1]} ; lower extruder two temp\n{endif}\n\n\n{if(is_extruder_used[0] == true)}\nT0\n\nG90\nM83\nG1 X5 Y5 Z0.8 F18000;Move to start position\nM109 T0 S{nozzle_temperature_initial_layer[0]} ; wait for extruder one temp\nPRINT_START EXTRUDER=[nozzle_temperature_initial_layer] BED=[bed_temperature_initial_layer_single]\nG1 Z0.2\nG0 E2 F300\nG0 Y294.5 E15 F{outer_wall_volumetric_speed/(0.3*0.5)     * 60}\nG0 X11 E0.700 F{outer_wall_volumetric_speed/(0.3*0.5)/ 4 * 60}\nG0 Y295\nG0 E0.2\nG0 X4.5 E0.700\nG0 Y5 E15 F{outer_wall_volumetric_speed/(0.3*0.5)     * 60}\nM400\n\n\nM104 T0 S{nozzle_temperature_initial_layer[1]} ; lower extruder one temp\n{endif}\n\n\nACTIVATE_PRIMARY_MODE\nT{initial_extruder}\n\nG92 E0\n;G1 X{(first_layer_print_max[0] + first_layer_print_min[0])/2} Y{(first_layer_print_max[1] + first_layer_print_min[1])/2} Z{initial_layer_print_height} ; move to center of print\nM117 Printing...\n",
 
-    "min_layer_height": [
-        "0.1",
-        "0.1"
-    ],
     "wipe": [
         "1",
         "1"
@@ -226,10 +213,5 @@
     "z_hop": [
         "0",
         "0"
-    ],
-    "z_hop_types": [
-        "Spiral Lift",
-        "Spiral Lift"
-    ],
-    "version": "1.0.0.1"
+    ]
 }

@@ -21,11 +21,12 @@
 	],
     "printable_area": [
         "0x0",
-        "250x0",
-        "250x250",
-        "0x250"
+        "220x0",
+        "220x280",
+        "0x280"
     ],
-	"printable_height": "250",
+	"printable_height": "220",
+	"gcode_flavor": "klipper",
 	"nozzle_type": "hardened_steel",
 	"auxiliary_fan": "0",
 	"machine_max_acceleration_e": [

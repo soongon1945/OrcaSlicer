@@ -6,7 +6,7 @@
     "machine_tech": "FFF",
     "family": "MakerPI",
     "bed_model": "MakerPI_F400TP_buildplate_model.stl",
-    "bed_texture": "MakerPI_F400TP_buildplate_texture.png",
+    "bed_texture": "MakerPI_F400TP_buildplate_texture1.png",
     "hotend_model": "",
-	"default_materials": "MakerPI Generic ASA;MakerPI Generic PETG;MakerPI Generic PLA;MakerPI Generic PVA;MakerPI Generic TPU"
+	"default_materials": "MakerPI Generic ABS;MakerPI Generic PETG;MakerPI Generic PLA;MakerPI Generic PVA;MakerPI Generic TPU"
 }

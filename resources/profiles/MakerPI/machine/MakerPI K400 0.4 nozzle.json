@@ -98,12 +98,8 @@
 		"0"
 	],
 
-    "nozzle_type": "brass",
     "purge_in_prime_tower": "0",
 
-    "retraction_length": [
-        "1"
-    ],
     "single_extruder_multi_material": "0",
 	"change_filament_gcode": "",
 	"machine_pause_gcode": "; pause print\nM2000",
@@ -125,11 +121,6 @@
     ],
     "gcode_flavor": "klipper",
     "machine_unload_filament_time": "29",
-
-    "min_layer_height": [
-        "0.1"
-    ],
-
 
     "before_layer_change_gcode": "G92 E0 \n; before layer [layer_num] change\n{if layer_z <= initial_layer_print_height + layer_height * 2}\nM140 S{max(bed_temperature_initial_layer_single, bed_temperature_initial_layer_single)}\n{else}\nM140 S{max(bed_temperature[0], bed_temperature[1])}\n{endif}\n{if layer_z == initial_layer_print_height + layer_height * 1 }\n{if(is_extruder_used[0] == true)}M104 T0 S{nozzle_temperature[0]} ; raise extruder one temp{endif}\n{if(is_extruder_used[1] == true)}M104 T1 S{nozzle_temperature[1]} ; raise extruder two temp{endif}\n\n{endif}\n{if (filament_type[0] ==\"PLA\" or filament_type[0] ==\"PETG\")}\n{if layer_z >= initial_layer_print_height + layer_height * 2}\nM106 P2 S150\n{elsif layer_z >= initial_layer_print_height + layer_height * 1}\nM106 P2 S100\n{else}\nM106 P2 S0\n{endif}\n{endif}\nG92 E0\n\n",
     "fan_speedup_overhangs": "0",
@@ -210,10 +201,6 @@
         "0",
         "0"
     ],
-    "min_layer_height": [
-        "0.1",
-        "0.1"
-    ],
     "wipe": [
         "1",
         "1"
@@ -225,50 +212,5 @@
     "z_hop": [
         "0",
         "0"
-    ],
-    "z_hop_types": [
-        "Spiral Lift",
-        "Spiral Lift"
-    ],
-    "machine_max_acceleration_e": [
-        "5000",
-        "5000"
-    ],
-    "machine_max_acceleration_extruding": [
-        "5000",
-        "10000"
-    ],
-    "machine_max_acceleration_retracting": [
-        "5000",
-        "5000"
-    ],
-    "machine_max_acceleration_x": [
-        "5000",
-        "10000"
-    ],
-    "machine_max_acceleration_y": [
-        "5000",
-        "10000"
-    ],
-    "machine_max_acceleration_z": [
-        "300",
-        "400"
-    ],
-    "machine_max_speed_e": [
-        "60",
-        "35"
-    ],
-    "machine_max_speed_x": [
-        "500",
-        "200"
-    ],
-    "machine_max_speed_y": [
-        "500",
-        "200"
-    ],
-    "machine_max_speed_z": [
-        "30",
-        "8"
-    ],
-    "version": "1.0.0.4"
+    ]
 }
