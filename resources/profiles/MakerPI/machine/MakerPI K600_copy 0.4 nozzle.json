@@ -4,154 +4,34 @@
 	"name": "MakerPI K600_copy 0.4 nozzle",
 	"from": "system",
 	"instantiation": "true",
-	"inherits": "fdm_machine_common",
+	"inherits": "MakerPI K600 0.4 nozzle common",
 	"printer_model": "MakerPI K600 复制",
 	"default_print_profile": "0.20mm Standard @MakerPI K600_copy",
-	"nozzle_diameter": [
-		"0.4",
-		"0.4"
-	],
-	"extruder_colour": [
-		"#FCE94F",
-		"#FCE94F"
-	],
-	"extruder_offset": [
-		"0x0",
-		"0x0"
-	],
 	"printable_area": [
 		"0x0",
 		"280x0",
 		"280x600",
 		"0x600"
 	],
-	"printable_height": "800",
 	"nozzle_type": "brass",
-	"auxiliary_fan": "0",
 	"machine_max_acceleration_travel": [
 		"1500",
 		"500"
 	],
-	"machine_max_speed_e": [
-		"35",
-		"35"
-	],
-	"machine_max_speed_z": [
-		"8",
-		"8"
-	],
-	"machine_max_jerk_e": [
-		"2.5",
-		"2.5"
-	],
-	"machine_max_jerk_x": [
-		"9",
-		"9"
-	],
-	"machine_max_jerk_y": [
-		"9",
-		"9"
-	],
-	"adaptive_bed_mesh_margin": "20",
-	"bed_mesh_min": "0,0",
-	"enable_filament_ramming": "0",
-	"extruder_clearance_height_to_rod": "42.8",
-	"extruder_clearance_radius": "81",
 	"min_layer_height": [
 		"0.1",
 		"0.1"
 	],
-	"printer_settings_id": "MakerPI",
-	"retract_before_wipe": [
-		"0%",
-		"0%"
-	],
 	"retraction_length": [
 		"1"
 	],
-	"retract_length_toolchange": [
-		"0",
-		"0"
-	],
-	"retract_when_changing_layer": [
-		"0",
-		"0"
-	],
-	"retract_restart_extra": [
-		"0",
-		"0"
-	],
-	"retract_restart_extra_toolchange": [
-		"0",
-		"0"
-	],
-	"deretraction_speed": [
-		"0",
-		"0"
-	],
-	"purge_in_prime_tower": "0",
-	"single_extruder_multi_material": "0",
-	"change_filament_gcode": "",
-	"machine_pause_gcode": "; pause print\nM2000",
-	"default_filament_profile": [
-		"MakerPI Generic PLA"
-	],
 	"machine_end_gcode": "PRINT_END\nM221 T0 S100\nM221 T1 S100\nM104 S0 T0\nM104 S0 T1\nM140 S0\nM107\nM106 P2 S0\nG91\nG1 E-1 F300\nG1 Z+0.5 E-5 X-20 Y-20 F9000.00\nG28 X0 Y0\nM84\nG90",
 	"machine_start_gcode": ";Bounding Box: {digits(first_layer_print_min[0],0,2)} {if(first_layer_print_max[0]>300)}{300}{else}{digits(first_layer_print_max[0],0,2)}{endif} {digits(first_layer_print_min[1],0,2)} {if(first_layer_print_max[1]>300)}{300}{else}{digits(first_layer_print_max[1],0,2)}{endif}\n\n{if(is_extruder_used[0] == true)}M104 T0 S{nozzle_temperature_initial_layer[0]} ; raise extruder one temp{endif}\n{if(is_extruder_used[0] == true)}M104 T1 S{nozzle_temperature_initial_layer[0]} ; raise extruder two temp{endif}\nM190 S{max(bed_temperature_initial_layer_single, bed_temperature_initial_layer_single)} ; wait for bed temp\nG28\n\nG21\nG90\nM82\nM107\nM106 P2 S0\n\n\n\n{if(is_extruder_used[0] == true)}\n\nT1\n\nG90\nM83\nG1 X595 Y5 Z0.8 F18000;Move to start position\nM109 T1 S{nozzle_temperature_initial_layer[0]} ; wait for extruder two temp\nPRINT_START EXTRUDER=[nozzle_temperature_initial_layer] BED=[bed_temperature_initial_layer_single]\nG1 Z0.2\nG0 E2 F300\nG0 Y294.5 E15 F{outer_wall_volumetric_speed/(0.3*0.5)     * 60}\nG0 X589 E0.700 F{outer_wall_volumetric_speed/(0.3*0.5)/ 4 * 60}\nG0 Y295\nG0 E0.2\nG0 X595.5 E0.700\nG0 Y5 E15 F{outer_wall_volumetric_speed/(0.3*0.5)     * 60}\nG1 X610 F18000;\nM400\n\nM104 T1 S{nozzle_temperature_initial_layer[0]} ; lower extruder two temp\n\nT0\n\nG90\nM83\nG1 X5 Y5 Z0.8 F18000;Move to start position\nM109 T0 S{nozzle_temperature_initial_layer[0]} ; wait for extruder one temp\nPRINT_START EXTRUDER=[nozzle_temperature_initial_layer] BED=[bed_temperature_initial_layer_single]\nG1 Z0.2\nG0 E2 F300\nG0 Y294.5 E15 F{outer_wall_volumetric_speed/(0.3*0.5)     * 60}\nG0 X11 E0.700 F{outer_wall_volumetric_speed/(0.3*0.5)/ 4 * 60}\nG0 Y295\nG0 E0.2\nG0 X4.5 E0.700\nG0 Y5 E15 F{outer_wall_volumetric_speed/(0.3*0.5)     * 60}\nM400\n\n\nM104 T0 S{nozzle_temperature_initial_layer[1]} ; lower extruder one temp\n\n\nM109 T0 S{nozzle_temperature_initial_layer[0]} ; wait for extruder two temp\nM109 T1 S{nozzle_temperature_initial_layer[0]} ; wait for extruder two temp\n\n{endif}\n\nT0\n\nACTIVATE_COPY_MODE\nG92 E0\n\n\n;G1 X{(first_layer_print_max[0] + first_layer_print_min[0])/2} Y{(first_layer_print_max[1] + first_layer_print_min[1])/2} Z{initial_layer_print_height} ; move to center of print\nM117 Printing...\n",
-	"toolchange_gcode": "; layer [layer_num] tool change\n{if layer_z < initial_layer_print_height + layer_height * 2}\nM104 T[current_extruder] S{nozzle_temperature_initial_layer[current_extruder] - 30}\nM109 T[next_extruder] S{nozzle_temperature_initial_layer[next_extruder]}\n{else}\nM104 T[current_extruder] S{nozzle_temperature[current_extruder] - 30}\nM109 T[next_extruder] S{nozzle_temperature[next_extruder]}\n{endif}",
-	"layer_change_gcode": "G92 E0\n; update layer progress\nM73 L{layer_num+1}\n",
-	"scan_first_layer": "0",
-	"support_air_filtration": "0",
-	"support_chamber_temp_control": "0",
-	"thumbnails": "48x48/PNG, 300x300/PNG",
 	"version": "1.0.0.1",
-	"z_hop_types": [
-		"Spiral Lift"
-	],
-	"gcode_flavor": "klipper",
-	"machine_unload_filament_time": "29",
 	"before_layer_change_gcode": "TIMELAPSE_TAKE_FRAME\n;[layer_z]\nG92 E0 \n; before layer [layer_num] change\n{if layer_z <= initial_layer_print_height + layer_height * 2}\nM140 S{max(bed_temperature_initial_layer_single, bed_temperature_initial_layer_single)}\n{else}\nM140 S{max(bed_temperature[0], bed_temperature[1])}\n{endif}\n{if layer_z == initial_layer_print_height + layer_height * 1 }\n{if(is_extruder_used[0] == true)}\nM104 T0 S{nozzle_temperature[0]} ; raise extruder one temp\nM104 T1 S{nozzle_temperature[0]} ; raise extruder one temp\n{endif}\n{if(is_extruder_used[1] == true)}M104 T1 S{nozzle_temperature[1]} ; raise extruder two temp{endif}\n\n{endif}\n{if (filament_type[0] ==\"PLA\" or filament_type[0] ==\"PETG\")}\n{if layer_z >= initial_layer_print_height + layer_height * 2}\nM106 P2 S150\n{elsif layer_z >= initial_layer_print_height + layer_height * 1}\nM106 P2 S100\n{else}\nM106 P2 S0\n{endif}\n{endif}\nG92 E0\n\n",
-	"fan_speedup_overhangs": "0",
-	"machine_load_filament_time": "25",
-	"machine_max_acceleration_e": [
-		"10000",
-		"5000"
-	],
-	"machine_max_acceleration_extruding": [
-		"10000",
-		"10000"
-	],
-	"machine_max_acceleration_retracting": [
-		"10000",
-		"5000"
-	],
-	"machine_max_acceleration_x": [
-		"10000",
-		"10000"
-	],
-	"machine_max_acceleration_y": [
-		"10000",
-		"10000"
-	],
-	"machine_max_acceleration_z": [
-		"400",
-		"400"
-	],
-	"machine_max_jerk_z": [
-		"3"
-	],
-	"machine_max_speed_x": [
-		"400",
-		"200"
-	],
-	"machine_max_speed_y": [
-		"400",
-		"200"
-	],
 	"max_layer_height": [
 		"0.4"
 	],
-	"printer_structure": "corexy",
 	"retraction_minimum_travel": [
 		"0.6"
 	],

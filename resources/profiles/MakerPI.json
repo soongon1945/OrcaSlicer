@@ -224,16 +224,32 @@
             "sub_path": "machine/fdm_machine_common.json"
         },
         {
+            "name": "MakerPI F400TP 0.4 nozzle common",
+            "sub_path": "machine/MakerPI F400TP 0.4 nozzle common.json"
+        },
+        {
             "name": "MakerPI F400TP 0.4 nozzle (IDEX)",
             "sub_path": "machine/MakerPI F400TP 0.4 nozzle (IDEX).json"
+        },
+        {
+            "name": "MakerPI S6 0.4 nozzle common",
+            "sub_path": "machine/MakerPI S6 0.4 nozzle common.json"
         },
         {
             "name": "MakerPI S6 0.4 nozzle",
             "sub_path": "machine/MakerPI S6 0.4 nozzle.json"
         },
         {
+            "name": "MakerPI P2 Pro 0.4 nozzle common",
+            "sub_path": "machine/MakerPI P2 Pro 0.4 nozzle common.json"
+        },
+        {
             "name": "MakerPI P2 Pro 0.4 nozzle",
             "sub_path": "machine/MakerPI P2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name": "MakerPI K400 0.4 nozzle common",
+            "sub_path": "machine/MakerPI K400 0.4 nozzle common.json"
         },
         {
             "name": "MakerPI K400 0.4 nozzle",
@@ -248,6 +264,10 @@
             "sub_path": "machine/MakerPI K400_mirror 0.4 nozzle.json"
         },
         {
+            "name": "MakerPI K600 0.4 nozzle common",
+            "sub_path": "machine/MakerPI K600 0.4 nozzle common.json"
+        },
+        {
             "name": "MakerPI K600 0.4 nozzle",
             "sub_path": "machine/MakerPI K600 0.4 nozzle.json"
         },
@@ -258,6 +278,10 @@
         {
             "name": "MakerPI K600_mirror 0.4 nozzle",
             "sub_path": "machine/MakerPI K600_mirror 0.4 nozzle.json"
+        },
+        {
+            "name": "MakerPI P300 0.4 nozzle common",
+            "sub_path": "machine/MakerPI P300 0.4 nozzle common.json"
         },
         {
             "name": "MakerPI P300 0.4 nozzle",
