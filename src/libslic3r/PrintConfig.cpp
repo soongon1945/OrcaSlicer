@@ -3544,7 +3544,12 @@ void PrintConfigDef::init_fff_params()
     def->category = L("Speed");
     def->tooltip = L("Klipper's max_accel_to_decel will be adjusted automatically.");
     def->mode = comAdvanced;
-    def->set_default_value(new ConfigOptionBool(true));
+    // Klipper >= 0.12 rejects ACCEL_TO_DECEL in SET_VELOCITY_LIMIT as
+    // deprecated (it only converts it to minimum_cruise_ratio and logs a
+    // warning that printer UIs surface as an error banner), so emitting it
+    // buys nothing on current firmware.  Default off; profiles that still
+    // target old Klipper may opt back in.
+    def->set_default_value(new ConfigOptionBool(false));
     
     def = this->add("accel_to_decel_factor", coPercent);
     def->label = L("accel_to_decel");
